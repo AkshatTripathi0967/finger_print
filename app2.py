@@ -183,7 +183,7 @@ def reconstruct_fingerprint(image_path, output_path):
         )
 
         enhanced = enhanced.astype(np.uint8)
-
+        enhanced = cv2.convertScaleAbs(enhanced, alpha=1.2, beta=40)
         # =================================================
         # BLACK BACKGROUND
         # =================================================
@@ -203,7 +203,7 @@ def reconstruct_fingerprint(image_path, output_path):
             cv2.MORPH_OPEN,
             kernel
         )
-
+        final_output = cv2.convertScaleAbs(final_output, alpha=1.0, beta=30)
         # =================================================
         # SAVE OUTPUT
         # =================================================
